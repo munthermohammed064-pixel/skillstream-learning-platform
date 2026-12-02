@@ -823,6 +823,200 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+/* Whole welcome-page scroll choreography */
+#landing {
+  --principles-progress: 0;
+  --catalog-progress: 0;
+  --invitation-progress: 0;
+}
+#landing .landing-principles > div {
+  opacity: calc(0.2 + var(--principles-progress) * 0.8);
+  transform: translate3d(0, calc((1 - var(--principles-progress)) * 46px), 0)
+    rotateX(calc((1 - var(--principles-progress)) * -12deg));
+  transition: opacity 0.18s linear, transform 0.18s ease-out;
+}
+#landing .landing-principles > div:nth-child(2) {
+  transform: translate3d(0, calc((1 - var(--principles-progress)) * 72px), 26px)
+    rotateX(calc((1 - var(--principles-progress)) * -16deg));
+}
+#landing .landing-principles > div:nth-child(3) {
+  transform: translate3d(0, calc((1 - var(--principles-progress)) * 98px), 48px)
+    rotateX(calc((1 - var(--principles-progress)) * -20deg));
+}
+#landing .landing-catalog > .section-kicker,
+#landing .landing-catalog > h2,
+#landing .discipline-strip {
+  opacity: var(--catalog-progress);
+  transform: translate3d(calc((1 - var(--catalog-progress)) * -70px), 0, 0);
+  transition: opacity 0.18s linear, transform 0.18s ease-out;
+}
+#landing .landing-catalog > h2 {
+  transform: translate3d(calc((1 - var(--catalog-progress)) * -105px), 0, 0);
+}
+#landing .discipline-strip {
+  transform: translate3d(calc((1 - var(--catalog-progress)) * -140px), 0, 0);
+}
+#landing .landing-catalog .course-list {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+#landing .landing-catalog .course-row {
+  opacity: calc(0.15 + var(--catalog-progress) * 0.85);
+}
+#landing .landing-invitation {
+  opacity: calc(0.15 + var(--invitation-progress) * 0.85);
+  transform: translate3d(0, calc((1 - var(--invitation-progress)) * 90px), 0)
+    scale(calc(0.94 + var(--invitation-progress) * 0.06));
+  transition: opacity 0.18s linear, transform 0.18s ease-out;
+}
+
+/* Role-aware plans and demonstration checkout */
+.billing-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.95fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.billing-summary,
+.checkout-panel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: #fff;
+}
+.billing-summary {
+  min-height: 590px;
+  padding: clamp(30px, 5vw, 58px);
+  overflow: hidden;
+  background: radial-gradient(circle at 78% 18%, #dceaff 0, transparent 35%), #f8fafc;
+}
+.billing-summary::after {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -180px;
+  bottom: -190px;
+  border: 1px solid #b8cee6;
+  border-radius: 50%;
+  box-shadow: 0 0 0 45px #dce8f43d, 0 0 0 90px #edf3f82e;
+}
+.billing-summary h2 {
+  margin: 12px 0 14px;
+  font-size: clamp(38px, 5vw, 66px);
+  letter-spacing: -0.055em;
+}
+.billing-copy {
+  max-width: 38ch;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.billing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 999px;
+  color: #737b85;
+  font-size: 10px;
+}
+.billing-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a7afb8;
+}
+.billing-status.active::before { background: #168451; }
+.payment-card {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1.62;
+  max-width: 460px;
+  margin-top: 50px;
+  padding: 28px;
+  border-radius: 27px;
+  color: #fff;
+  background: linear-gradient(145deg, #112439, #23547e 60%, #73a0c5);
+  box-shadow: 0 35px 65px #17375438;
+  transform: perspective(900px) rotateX(7deg) rotateY(-9deg) rotateZ(-2deg);
+  overflow: hidden;
+}
+.payment-card::before {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -130px;
+  top: -160px;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px #ffffff0b, 0 0 0 84px #ffffff09;
+}
+.teacher-card { background: linear-gradient(145deg, #172130, #354964 62%, #8a9db3); }
+.payment-card-top,
+.payment-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 9px;
+}
+.card-chip {
+  width: 42px;
+  height: 31px;
+  margin: 42px 0 24px;
+  border: 1px solid #ffffff70;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d8e5ef, #839db4);
+}
+.card-number {
+  display: block;
+  margin-bottom: 35px;
+  font: 500 clamp(17px, 2vw, 23px)/1 var(--font-display);
+  letter-spacing: 0.08em;
+}
+.checkout-panel { padding: clamp(28px, 4vw, 46px); }
+.checkout-price {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.checkout-price strong {
+  color: var(--text);
+  font: 500 42px/1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.checkout-price small { color: var(--muted); font: 11px 'Manrope', sans-serif; }
+.plan-benefits { margin: 26px 0 32px; padding: 0; list-style: none; }
+.plan-benefits li { padding: 10px 0 10px 24px; position: relative; font-size: 12px; }
+.plan-benefits li::before { content: '✓'; position: absolute; left: 0; color: #168451; }
+.payment-form { display: grid; gap: 17px; }
+.payment-form label { display: grid; gap: 8px; color: #59616b; font-size: 10px; }
+.payment-form input { width: 100%; }
+.payment-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.payment-message { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.payment-form .primary-button { width: 100%; margin-top: 4px; border-radius: 16px; padding: 16px; }
+@media (max-width: 900px) {
+  .billing-shell { grid-template-columns: 1fr; }
+  .billing-summary { min-height: auto; }
+}
+@media (max-width: 640px) {
+  #landing .landing-principles > div,
+  #landing .landing-principles > div:nth-child(2),
+  #landing .landing-principles > div:nth-child(3) { transform: translateY(calc((1 - var(--principles-progress)) * 35px)); }
+  .billing-summary, .checkout-panel { border-radius: 20px; }
+  .payment-card { padding: 20px; border-radius: 20px; }
+  .card-chip { margin: 25px 0 18px; }
+}
 /* Learning workspace */
 .auth-caption {
   margin-top: 18px;
@@ -1621,6 +1815,9 @@ button:active:not(:disabled) {
 
 .nav-item[data-view='profile'] {
   --nav-icon: url('/icons/profile.svg');
+}
+.nav-item[data-view='billing'] {
+  --nav-icon: url('/icons/billing.svg');
 }
 
 .landing {
@@ -2762,4 +2959,34 @@ dialog::backdrop {
   #offer-card {
     padding: 24px;
   }
+}
+
+/* Each plane follows the same scroll position at a different depth. */
+#landing .hero-art {
+  --scene-progress: 0;
+}
+#landing .tile-back {
+  transform: translate3d(calc(var(--scene-progress) * -75px), calc(var(--scene-progress) * -45px), calc(24px - var(--scene-progress) * 110px)) rotateY(calc(12deg + var(--scene-progress) * 35deg)) rotateZ(calc(-13deg - var(--scene-progress) * 12deg));
+}
+#landing .tile-front {
+  transform: translate3d(calc(var(--scene-progress) * 32px), calc(var(--scene-progress) * 65px), calc(82px + var(--scene-progress) * 90px)) rotateY(calc(-10deg - var(--scene-progress) * 25deg)) rotateZ(calc(9deg + var(--scene-progress) * 12deg));
+}
+#landing .atlas-core {
+  transform: translate3d(0, calc(var(--scene-progress) * -30px), calc(108px + var(--scene-progress) * 90px)) rotateY(calc(var(--scene-progress) * -24deg));
+}
+#landing .orbit-one {
+  transform: translateZ(-28px) rotateX(calc(63deg - var(--scene-progress) * 40deg)) rotateZ(calc(-18deg + var(--scene-progress) * 85deg));
+}
+#landing .orbit-two {
+  transform: translateZ(-10px) rotateX(calc(63deg + var(--scene-progress) * 25deg)) rotateZ(calc(22deg - var(--scene-progress) * 80deg));
+}
+#landing .tile-back,
+#landing .tile-front,
+#landing .atlas-core,
+#landing .art-orbit {
+  transition: transform 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  #landing .hero-art { --scene-progress: 0 !important; }
+  #landing .hero-art * { transition: none; }
 }

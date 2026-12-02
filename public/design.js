@@ -20,14 +20,24 @@ let landingFrame = 0;
 const landingReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function updateWelcomeDepth() {
   landingFrame = 0;
+  heroArt.style.setProperty('--scene-progress', '0');
   if (landingReducedMotion.matches || landing.hidden) return;
   const heroTop = landingHero.getBoundingClientRect().top;
   const heroProgress = Math.max(-1, Math.min(1, -heroTop / Math.max(landingHero.offsetHeight, 1)));
   const catalogTop = landingCatalog.getBoundingClientRect().top;
   const catalogProgress = Math.max(-1, Math.min(1, (window.innerHeight - catalogTop) / Math.max(window.innerHeight, 1)));
+  const reveal = (selector) => {
+    const section = landing.querySelector(selector);
+    const bounds = section.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / Math.max(window.innerHeight * 0.72, 1)));
+  };
   heroArt.style.setProperty('--depth-y', `${heroProgress * 42}px`);
   heroArt.style.setProperty('--depth-rotate', `${heroProgress * -4}deg`);
+  heroArt.style.setProperty('--scene-progress', String(Math.max(0, Math.min(1, (100 - heroTop) / 500))));
   landing.style.setProperty('--catalog-depth', `${catalogProgress * -26}px`);
+  landing.style.setProperty('--principles-progress', String(reveal('.landing-principles')));
+  landing.style.setProperty('--catalog-progress', String(reveal('.landing-catalog')));
+  landing.style.setProperty('--invitation-progress', String(reveal('.landing-invitation')));
 }
 function requestWelcomeDepth() {
   if (!landingFrame) landingFrame = requestAnimationFrame(updateWelcomeDepth);

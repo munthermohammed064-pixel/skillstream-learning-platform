@@ -91,6 +91,7 @@ function configureWorkspace(user) {
   $('#saved-nav').hidden = user.role !== 'student';
   $('#promotions-nav').hidden = user.role !== 'admin';
   $('#people-nav').hidden = user.role !== 'admin';
+  $('#billing-nav').hidden = user.role === 'admin';
   if (user.role === 'admin') $('#courses-nav').textContent = 'Course moderation';
 }
 function handleExtraView(view) {
@@ -99,6 +100,7 @@ function handleExtraView(view) {
   stopOffers();
   $('#classroom-view').hidden = true;
   $('#admin-view').hidden = true;
+  $('#billing-view').hidden = true;
   $('#new-offer').hidden = true;
   $('#offers').hidden = true;
   $('#profile-view')
@@ -115,6 +117,17 @@ function handleExtraView(view) {
     $('#new-offer').hidden = view !== 'promotions';
     if (view === 'promotions') loadAdminOffers();
     else loadPeople();
+    return true;
+  }
+  if (view === 'billing') {
+    requestNumber++;
+    $('#courses-view').hidden = true;
+    $('#profile-view').hidden = true;
+    $('#billing-view').hidden = false;
+    $('#new-course').hidden = true;
+    $('#page-kicker').textContent = 'Membership';
+    $('#page-title').textContent = 'Plans & billing.';
+    renderBilling();
     return true;
   }
   if (view === 'classroom') {
@@ -138,6 +151,60 @@ function handleExtraView(view) {
   }
   if (currentUser.role === 'student' && view === 'courses') loadStudentOffers();
   return false;
+}
+function renderBilling() {
+  const root = $('#billing-view');
+  const teacher = currentUser.role === 'teacher';
+  const plan = teacher
+    ? { name: 'Creator Studio', price: '19', note: 'Publish courses and manage every learner.' }
+    : { name: 'Learner Plus', price: '9', note: 'Unlimited access to every technical learning path.' };
+  const storedPlan = localStorage.getItem(`skillstream-plan-${currentUser.user_id}`);
+  const shell = element('div', 'billing-shell');
+  const summary = element('section', 'billing-summary');
+  const card = element('div', `payment-card ${teacher ? 'teacher-card' : 'student-card'}`);
+  card.innerHTML = `<div class="payment-card-top"><span>SkillStream</span><b>${teacher ? 'CREATOR' : 'LEARNER'}</b></div><div class="card-chip" aria-hidden="true"></div><strong class="card-number">••••&nbsp; ••••&nbsp; ••••&nbsp; 2048</strong><div class="payment-card-bottom"><span>${currentUser.first_name} ${currentUser.last_name}</span><span>12 / 29</span></div>`;
+  const status = element('span', `billing-status${storedPlan ? ' active' : ''}`, storedPlan ? 'Active plan' : 'Ready to upgrade');
+  summary.append(
+    status,
+    element('p', 'section-kicker', teacher ? 'FOR TECHNICAL EDUCATORS' : 'FOR CURIOUS BUILDERS'),
+    element('h2', '', plan.name),
+    element('p', 'billing-copy', plan.note),
+    card,
+  );
+  const checkout = element('section', 'checkout-panel');
+  const price = element('div', 'checkout-price');
+  price.innerHTML = `<span>Monthly membership</span><strong>$${plan.price}<small> / month</small></strong>`;
+  const benefits = element('ul', 'plan-benefits');
+  const items = teacher
+    ? ['Unlimited technical courses', 'Assignments and grading', 'Learner progress workspace']
+    : ['All technical categories', 'Saved progress and private notes', 'Assignments and instructor feedback'];
+  items.forEach((item) => benefits.append(element('li', '', item)));
+  const form = element('form', 'payment-form');
+  const holder = field('Cardholder name', 'holder', `${currentUser.first_name} ${currentUser.last_name}`, 'text', { required: true, max: 100 });
+  const number = field('Card number', 'number', '', 'text', { required: true, max: 19 });
+  const expiry = field('Expiry date', 'expiry', '', 'text', { required: true, max: 5 });
+  const code = field('Security code', 'code', '', 'password', { required: true, max: 4 });
+  number.querySelector('input').inputMode = 'numeric';
+  expiry.querySelector('input').inputMode = 'numeric';
+  code.querySelector('input').inputMode = 'numeric';
+  const row = element('div', 'payment-row');
+  row.append(expiry, code);
+  const message = element('p', 'payment-message', 'Demonstration checkout. No card details are stored or transmitted.');
+  const submit = element('button', 'primary-button', storedPlan ? 'Update membership' : `Activate ${plan.name}`);
+  submit.type = 'submit';
+  form.append(holder, number, row, message, submit);
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    localStorage.setItem(`skillstream-plan-${currentUser.user_id}`, plan.name);
+    form.reset();
+    status.textContent = 'Active plan';
+    status.classList.add('active');
+    submit.textContent = 'Membership active';
+    notify(`${plan.name} activated for this demonstration.`);
+  };
+  checkout.append(price, benefits, form);
+  shell.append(summary, checkout);
+  root.replaceChildren(shell);
 }
 function renderAccountForms() {
   const box = element('div', 'account-forms');
