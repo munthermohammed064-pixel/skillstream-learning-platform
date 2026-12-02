@@ -1888,8 +1888,50 @@ button:active:not(:disabled) {
   overflow: visible;
   perspective: 1100px;
   transform-style: preserve-3d;
-  transform: translate3d(0, var(--depth-y, 0px), 0) rotate(var(--depth-rotate, 0deg));
+  transform: translate3d(0, var(--depth-y, 0px), 0) rotateX(var(--pointer-y, 0deg)) rotateY(var(--pointer-x, 0deg)) rotate(var(--depth-rotate, 0deg));
   transition: transform 0.16s ease-out;
+}
+.art-depth-grid {
+  position: absolute;
+  left: 38px;
+  top: 188px;
+  width: 360px;
+  height: 190px;
+  border: 1px solid #dbe4ef;
+  background: linear-gradient(#dbe4ef80 1px, transparent 1px),
+    linear-gradient(90deg, #dbe4ef80 1px, transparent 1px);
+  background-size: 36px 36px;
+  transform: perspective(500px) rotateX(64deg) rotateZ(-11deg) translateZ(-62px);
+  transform-origin: center;
+  opacity: 0.34;
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, transparent);
+}
+.art-float-chip {
+  position: absolute;
+  z-index: 5;
+  padding: 7px 10px;
+  border: 1px solid #dce5ef;
+  border-radius: 999px;
+  background: #ffffffd9;
+  box-shadow: 0 12px 24px #47678918;
+  color: #72849a;
+  font-family: 'Manrope', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  transform-style: preserve-3d;
+  backdrop-filter: blur(10px);
+}
+.chip-top {
+  top: 48px;
+  right: 18px;
+  transform: translateZ(120px) rotate(8deg);
+}
+.chip-bottom {
+  bottom: 50px;
+  left: 14px;
+  transform: translateZ(68px) rotate(-8deg);
 }
 .hero-art::before {
   content: '';
@@ -2101,6 +2143,10 @@ button:active:not(:disabled) {
     margin-top: 40px;
     margin-bottom: -50px;
     transform: translate3d(0, var(--depth-y, 0px), 0) scale(0.72) rotate(var(--depth-rotate, 0deg));
+  }
+  .art-depth-grid {
+    left: 0;
+    width: 100%;
   }
   .tile-front {
     left: 40%;

@@ -15,6 +15,7 @@ const landing = $('#landing');
 const landingHero = landing.querySelector('.landing-hero');
 const heroArt = landing.querySelector('.hero-art');
 const landingCatalog = landing.querySelector('.landing-catalog');
+const welcomeScene = landing.querySelector('.hero-art');
 let landingFrame = 0;
 const landingReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function updateWelcomeDepth() {
@@ -31,6 +32,18 @@ function updateWelcomeDepth() {
 function requestWelcomeDepth() {
   if (!landingFrame) landingFrame = requestAnimationFrame(updateWelcomeDepth);
 }
+welcomeScene.addEventListener('pointermove', (event) => {
+  if (landingReducedMotion.matches) return;
+  const bounds = welcomeScene.getBoundingClientRect();
+  const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+  const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+  welcomeScene.style.setProperty('--pointer-x', `${x * 7}deg`);
+  welcomeScene.style.setProperty('--pointer-y', `${y * -7}deg`);
+});
+welcomeScene.addEventListener('pointerleave', () => {
+  welcomeScene.style.setProperty('--pointer-x', '0deg');
+  welcomeScene.style.setProperty('--pointer-y', '0deg');
+});
 window.addEventListener('scroll', requestWelcomeDepth, { passive: true });
 window.addEventListener('resize', requestWelcomeDepth);
 landingReducedMotion.addEventListener?.('change', requestWelcomeDepth);
