@@ -46,6 +46,18 @@
         <div><span>02</span><strong>Learn by doing.</strong></div>
         <div><span>03</span><strong>Make it your own.</strong></div>
       </div>
+      <section class="learning-journey" aria-labelledby="journey-title">
+        <div class="journey-heading">
+          <p class="section-kicker">FROM INTEREST TO OUTPUT</p>
+          <h2 id="journey-title">A clear path through technical learning.</h2>
+        </div>
+        <div class="journey-track">
+          <article><span>01</span><strong>Discover</strong><p>Choose a technical direction that fits what you want to build.</p></article>
+          <article><span>02</span><strong>Practice</strong><p>Move through lessons, examples, notes and focused assignments.</p></article>
+          <article><span>03</span><strong>Get feedback</strong><p>Submit your work and keep the instructor’s response in one place.</p></article>
+          <article><span>04</span><strong>Show progress</strong><p>Turn completed learning into a clear portfolio of technical work.</p></article>
+        </div>
+      </section>
       <section class="landing-catalog" id="landing-courses">
         <p class="section-kicker">BUILT FOR CURIOUS MINDS</p>
         <h2>Find your next direction.</h2>
@@ -165,6 +177,7 @@
       <aside class="sidebar">
         <div class="sidebar-heading">Workspace</div>
         <nav aria-label="Workspace navigation">
+          <button class="nav-item" data-view="dashboard" id="dashboard-nav">Overview</button>
           <button class="nav-item" data-view="courses" id="courses-nav">Explore courses</button>
           <button class="nav-item" data-view="learning" id="learning-nav">My learning</button>
           <button class="nav-item" data-view="saved" id="saved-nav">Saved courses</button>
@@ -239,6 +252,7 @@
           </div>
           <div id="course-list" class="course-list" aria-live="polite"></div>
         </section>
+        <section id="dashboard-view" hidden></section>
         <section id="profile-view" hidden>
           <dl class="profile-details" id="profile-details"></dl>
         </section>

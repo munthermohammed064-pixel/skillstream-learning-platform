@@ -392,7 +392,7 @@ function showWorkspace(user) {
   $('#learning-nav').hidden = user.role !== 'student';
   configureWorkspace(user);
   form.elements.password.value = '';
-  showView(user.role === 'admin' ? 'promotions' : 'courses');
+  showView('dashboard');
   window.dispatchEvent(new Event('workspace-ready'));
 }
 tabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.mode)));

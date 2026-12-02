@@ -815,6 +815,186 @@ dialog::backdrop {
     padding: 24px;
   }
 }
+
+/* Blueprint learning journey */
+.learning-journey {
+  --journey-progress: inherit;
+  padding: 100px 0 110px;
+  border-top: 1px solid var(--line);
+  perspective: 1200px;
+}
+.journey-heading {
+  max-width: 620px;
+  margin-bottom: 55px;
+  opacity: var(--journey-progress, 0);
+  transform: translateY(calc((1 - var(--journey-progress, 0)) * 55px));
+  transition: opacity 0.18s linear, transform 0.18s ease-out;
+}
+.journey-heading h2 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.journey-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.journey-track::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, #8eaccb, #d8e2ec);
+  transform: scaleX(var(--journey-progress, 0));
+  transform-origin: left;
+}
+.journey-track article {
+  position: relative;
+  min-height: 220px;
+  padding: 48px 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  opacity: calc(0.12 + var(--journey-progress, 0) * 0.88);
+  transform: translate3d(0, calc((1 - var(--journey-progress, 0)) * 85px), calc((var(--journey-progress, 0)) * 35px))
+    rotateX(calc((1 - var(--journey-progress, 0)) * -13deg));
+  transition: opacity 0.18s linear, transform 0.18s ease-out;
+}
+.journey-track article:nth-child(2) { transform: translate3d(0, calc((1 - var(--journey-progress, 0)) * 110px), calc(var(--journey-progress, 0) * 55px)) rotateX(calc((1 - var(--journey-progress, 0)) * -16deg)); }
+.journey-track article:nth-child(3) { transform: translate3d(0, calc((1 - var(--journey-progress, 0)) * 135px), calc(var(--journey-progress, 0) * 75px)) rotateX(calc((1 - var(--journey-progress, 0)) * -19deg)); }
+.journey-track article:nth-child(4) { transform: translate3d(0, calc((1 - var(--journey-progress, 0)) * 160px), calc(var(--journey-progress, 0) * 95px)) rotateX(calc((1 - var(--journey-progress, 0)) * -22deg)); }
+.journey-track article > span {
+  position: absolute;
+  top: 17px;
+  color: #7f94ac;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+.journey-track strong { display: block; margin: 18px 0 15px; font: 500 22px var(--font-display); }
+.journey-track p { color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+/* Role dashboards */
+.role-dashboard { display: grid; gap: 28px; }
+.dashboard-hero {
+  position: relative;
+  min-height: 330px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(32px, 5vw, 58px);
+  border: 1px solid #dce2e8;
+  border-radius: 28px;
+  overflow: hidden;
+  background: radial-gradient(circle at 85% 15%, #dbe9f8 0, transparent 34%), linear-gradient(145deg, #fbfcfd, #f1f5f8);
+}
+.dashboard-hero::after {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -205px;
+  bottom: -260px;
+  border: 1px solid #afc5dc;
+  border-radius: 50%;
+  box-shadow: 0 0 0 50px #dfeaf442, 0 0 0 100px #edf3f833;
+}
+.dashboard-hero > div:first-child { max-width: 590px; position: relative; z-index: 1; }
+.dashboard-hero h2 { font-size: clamp(44px, 6vw, 76px); line-height: .98; letter-spacing: -.055em; }
+.dashboard-lead { max-width: 48ch; margin-top: 24px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.dashboard-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dashboard-metric { padding: 24px 26px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.dashboard-metric > span { color: var(--muted); font-size: 10px; }
+.dashboard-metric strong { display: block; margin: 11px 0 8px; font: 500 42px/1 var(--font-display); }
+.dashboard-metric p { color: var(--muted); font-size: 10px; }
+.progress-orbit {
+  --progress: 0deg;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 190px;
+  height: 190px;
+  align-self: center;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #f8fbfd 57%, transparent 58%), conic-gradient(#2e6fa7 var(--progress), #dce6ef 0);
+  box-shadow: 0 24px 50px #3a58731c;
+}
+.progress-orbit strong { font: 500 43px/1 var(--font-display); }
+.progress-orbit span { margin-top: 8px; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+.creator-spotlight {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 215px;
+  align-self: center;
+  padding: 30px;
+  border-radius: 24px;
+  background: #17334e;
+  color: #fff;
+  box-shadow: 0 26px 50px #183b5a32;
+  transform: rotate(3deg);
+}
+.creator-spotlight span, .creator-spotlight p { color: #bccddd; font-size: 9px; }
+.creator-spotlight strong { display: block; margin: 18px 0; font: 500 66px/1 var(--font-display); }
+.command-pulse {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 300px;
+  align-self: center;
+  padding: 18px 24px;
+  border: 1px solid #ccd9e5;
+  border-radius: 22px;
+  background: #ffffffc9;
+  backdrop-filter: blur(12px);
+}
+.command-pulse div { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 10px; }
+.command-pulse div:last-child { border-bottom: 0; }
+.command-pulse strong { color: #168451; font-weight: 500; }
+.portfolio-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; perspective: 1200px; }
+.dashboard-section-heading { grid-column: 1 / -1; display: grid; grid-template-columns: 8px 1fr; gap: 2px 18px; margin: 34px 0 12px; }
+.dashboard-section-heading > div { grid-row: 1 / span 2; border-radius: 4px; background: #9db7d0; }
+.dashboard-section-heading h2 { font-size: 30px; }
+.dashboard-section-heading p { color: var(--muted); font-size: 11px; }
+.portfolio-card {
+  position: relative;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 35px #22394e0a;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.portfolio-card:nth-of-type(2) { transform: translateY(14px) rotateZ(-.7deg); }
+.portfolio-card:nth-of-type(3) { transform: translateY(-5px); }
+.portfolio-card:nth-of-type(4) { transform: translateY(18px) rotateZ(.7deg); }
+.portfolio-card:hover { transform: translateY(-8px) translateZ(35px); box-shadow: 0 28px 48px #22394e18; }
+.portfolio-card-top, .portfolio-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.portfolio-card-top { color: #73849a; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+.portfolio-card-top b { padding: 6px 8px; border: 1px solid #dce4eb; border-radius: 999px; font-weight: 500; }
+.portfolio-card h3 { margin: 42px 0 14px; font-size: 24px; line-height: 1.15; }
+.portfolio-card > p { color: var(--muted); font-size: 11px; line-height: 1.65; }
+.portfolio-card-footer { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); font-size: 9px; color: var(--muted); }
+.portfolio-card-footer .text-button { margin: 0; color: #1769aa; }
+@media (max-width: 1000px) {
+  .journey-track, .portfolio-gallery { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-hero { flex-direction: column; }
+  .progress-orbit, .creator-spotlight, .command-pulse { align-self: flex-start; }
+}
+@media (max-width: 640px) {
+  .learning-journey { padding: 60px 0; }
+  .journey-track, .portfolio-gallery, .dashboard-metrics { grid-template-columns: 1fr; }
+  .journey-track article, .journey-track article:nth-child(2), .journey-track article:nth-child(3), .journey-track article:nth-child(4) { transform: translateY(calc((1 - var(--journey-progress, 0)) * 45px)); }
+  .dashboard-hero { min-height: 0; border-radius: 20px; }
+  .progress-orbit { width: 160px; height: 160px; flex-basis: 160px; }
+  .command-pulse { width: 100%; flex-basis: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1818,6 +1998,9 @@ button:active:not(:disabled) {
 }
 .nav-item[data-view='billing'] {
   --nav-icon: url('/icons/billing.svg');
+}
+.nav-item[data-view='dashboard'] {
+  --nav-icon: url('/icons/dashboard.svg');
 }
 
 .landing {

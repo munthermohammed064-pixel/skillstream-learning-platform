@@ -88,6 +88,7 @@ async function editCourse(course) {
   $('#course-dialog').showModal();
 }
 function configureWorkspace(user) {
+  $('#dashboard-nav').textContent = user.role === 'admin' ? 'Command center' : user.role === 'teacher' ? 'Creator studio' : 'Progress';
   $('#saved-nav').hidden = user.role !== 'student';
   $('#promotions-nav').hidden = user.role !== 'admin';
   $('#people-nav').hidden = user.role !== 'admin';
@@ -101,6 +102,7 @@ function handleExtraView(view) {
   $('#classroom-view').hidden = true;
   $('#admin-view').hidden = true;
   $('#billing-view').hidden = true;
+  $('#dashboard-view').hidden = true;
   $('#new-offer').hidden = true;
   $('#offers').hidden = true;
   $('#profile-view')
@@ -130,6 +132,17 @@ function handleExtraView(view) {
     renderBilling();
     return true;
   }
+  if (view === 'dashboard') {
+    requestNumber++;
+    $('#courses-view').hidden = true;
+    $('#profile-view').hidden = true;
+    $('#dashboard-view').hidden = false;
+    $('#new-course').hidden = true;
+    $('#page-kicker').textContent = currentUser.role === 'admin' ? 'Platform operations' : currentUser.role === 'teacher' ? 'Teaching intelligence' : 'Learning progress';
+    $('#page-title').textContent = currentUser.role === 'admin' ? 'Command center.' : currentUser.role === 'teacher' ? 'Creator studio.' : 'Your observatory.';
+    renderRoleDashboard();
+    return true;
+  }
   if (view === 'classroom') {
     $('#courses-view').hidden = true;
     $('#profile-view').hidden = true;
@@ -151,6 +164,100 @@ function handleExtraView(view) {
   }
   if (currentUser.role === 'student' && view === 'courses') loadStudentOffers();
   return false;
+}
+function dashboardMetric(label, value, note) {
+  const item = element('article', 'dashboard-metric');
+  item.append(element('span', '', label), element('strong', '', String(value)), element('p', '', note));
+  return item;
+}
+function dashboardCourseCard(course, kind) {
+  const item = element('article', 'portfolio-card');
+  const top = element('div', 'portfolio-card-top');
+  top.append(element('span', '', course.category || 'Technical learning'), element('b', '', kind));
+  const title = element('h3', '', course.title);
+  const copy = element('p', '', course.description || 'A focused technical course in the SkillStream library.');
+  const footer = element('div', 'portfolio-card-footer');
+  const percent = course.progress_percent ?? 0;
+  footer.append(
+    element('span', '', currentUser.role === 'teacher' ? `${course.student_count || 0} learners` : `${percent}% complete`),
+    action(currentUser.role === 'teacher' ? 'Manage' : course.enrolled ? 'Continue' : 'Explore', () => openCourse(course), 'text-button'),
+  );
+  item.append(top, title, copy, footer);
+  return item;
+}
+async function renderRoleDashboard() {
+  const root = $('#dashboard-view');
+  root.replaceChildren(element('p', 'loading-state', 'Building your overview…'));
+  try {
+    const role = currentUser.role;
+    const shell = element('div', `role-dashboard ${role}-dashboard`);
+    const hero = element('section', 'dashboard-hero');
+    const heroCopy = element('div');
+    heroCopy.append(
+      element('p', 'section-kicker', role === 'admin' ? 'LIVE PLATFORM VIEW' : role === 'teacher' ? 'YOUR TEACHING SPACE' : 'YOUR LEARNING SIGNAL'),
+      element('h2', '', role === 'admin' ? 'Everything in view.' : role === 'teacher' ? `Build, publish, improve.` : `Keep moving, ${currentUser.first_name}.`),
+      element('p', 'dashboard-lead', role === 'admin' ? 'Users, courses and announcements brought into one operational view.' : role === 'teacher' ? 'See what you published and where learners are gathering.' : 'Your courses, progress and technical work in one calm workspace.'),
+    );
+    hero.append(heroCopy);
+    const metrics = element('div', 'dashboard-metrics');
+    const gallery = element('section', 'portfolio-gallery');
+    const galleryHeading = element('div', 'dashboard-section-heading');
+    if (role === 'admin') {
+      const [{ courses }, { users }, { promotions }] = await Promise.all([
+        api('/api/courses'), api('/api/admin/users'), api('/api/admin/promotions'),
+      ]);
+      const published = courses.filter((course) => course.status === 'published').length;
+      const disabled = users.filter((user) => user.disabled).length;
+      metrics.append(
+        dashboardMetric('People', users.length, `${users.length - disabled} active accounts`),
+        dashboardMetric('Courses', courses.length, `${published} currently published`),
+        dashboardMetric('Announcements', promotions.length, 'Offers and scheduled news'),
+      );
+      const pulse = element('div', 'command-pulse');
+      [['Authentication', 'Operational'], ['Course delivery', 'Operational'], ['Local media', 'Available'], ['Realtime updates', 'Connected']].forEach(([name, state]) => {
+        const row = element('div'); row.append(element('span', '', name), element('strong', '', state)); pulse.append(row);
+      });
+      hero.append(pulse);
+      galleryHeading.append(element('div', '', ''), element('h2', '', 'Recent course inventory'), element('p', '', 'A quick moderation view of the technical catalog.'));
+      gallery.append(galleryHeading, ...courses.slice(0, 3).map((course) => dashboardCourseCard(course, course.status.toUpperCase())));
+    } else {
+      const { courses } = await api('/api/courses');
+      if (role === 'student') {
+        const enrolled = courses.filter((course) => course.enrolled);
+        const average = enrolled.length ? Math.round(enrolled.reduce((sum, course) => sum + course.progress_percent, 0) / enrolled.length) : 0;
+        const complete = enrolled.filter((course) => course.progress_percent === 100).length;
+        const ring = element('div', 'progress-orbit');
+        ring.style.setProperty('--progress', `${average * 3.6}deg`);
+        ring.append(element('strong', '', `${average}%`), element('span', '', 'overall progress'));
+        hero.append(ring);
+        metrics.append(
+          dashboardMetric('Enrolled', enrolled.length, 'Courses in your library'),
+          dashboardMetric('Completed', complete, 'Learning paths finished'),
+          dashboardMetric('Lessons', enrolled.reduce((sum, course) => sum + (course.completed_count || 0), 0), 'Marked complete'),
+        );
+        galleryHeading.append(element('div', '', ''), element('h2', '', 'Learning portfolio'), element('p', '', 'Course work that shows the direction of your technical practice.'));
+        const visible = (enrolled.length ? enrolled : courses).slice(0, 3);
+        gallery.append(galleryHeading, ...visible.map((course) => dashboardCourseCard(course, course.progress_percent === 100 ? 'COMPLETED' : 'IN PROGRESS')));
+      } else {
+        const published = courses.filter((course) => course.status === 'published');
+        const learners = courses.reduce((sum, course) => sum + (course.student_count || 0), 0);
+        const spotlight = element('div', 'creator-spotlight');
+        spotlight.append(element('span', '', 'Published reach'), element('strong', '', String(learners)), element('p', '', 'Total enrollments across your course library'));
+        hero.append(spotlight);
+        metrics.append(
+          dashboardMetric('Courses', courses.length, 'Created in your studio'),
+          dashboardMetric('Published', published.length, 'Visible to students'),
+          dashboardMetric('Learners', learners, 'Across all courses'),
+        );
+        galleryHeading.append(element('div', '', ''), element('h2', '', 'Creator portfolio'), element('p', '', 'Your technical courses and their current learner reach.'));
+        gallery.append(galleryHeading, ...courses.slice(0, 3).map((course) => dashboardCourseCard(course, course.status.toUpperCase())));
+      }
+    }
+    shell.append(hero, metrics, gallery);
+    root.replaceChildren(shell);
+  } catch (error) {
+    root.replaceChildren(element('div', 'empty-state', error.message));
+  }
 }
 function renderBilling() {
   const root = $('#billing-view');

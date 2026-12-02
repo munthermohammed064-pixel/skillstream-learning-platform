@@ -36,6 +36,7 @@ function updateWelcomeDepth() {
   heroArt.style.setProperty('--scene-progress', String(Math.max(0, Math.min(1, (100 - heroTop) / 500))));
   landing.style.setProperty('--catalog-depth', `${catalogProgress * -26}px`);
   landing.style.setProperty('--principles-progress', String(reveal('.landing-principles')));
+  landing.style.setProperty('--journey-progress', String(reveal('.learning-journey')));
   landing.style.setProperty('--catalog-progress', String(reveal('.landing-catalog')));
   landing.style.setProperty('--invitation-progress', String(reveal('.landing-invitation')));
 }
@@ -58,7 +59,7 @@ window.addEventListener('scroll', requestWelcomeDepth, { passive: true });
 window.addEventListener('resize', requestWelcomeDepth);
 landingReducedMotion.addEventListener?.('change', requestWelcomeDepth);
 requestWelcomeDepth();
-fetch('/api/courses')
+fetch('/api/public/courses')
   .then((response) => response.json())
   .then(({ courses }) => {
     if (!Array.isArray(courses)) return;

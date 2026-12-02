@@ -181,6 +181,15 @@ function createPlatform({ db, readJson, sendJson, getUser, sign, dataDir, failur
       return true;
     }
     if (!route.startsWith('/api/')) return false;
+    if (route === '/api/public/courses' && method === 'GET') {
+      const rows = all(
+        `SELECT c.course_id,c.title,c.description,c.category,c.created_at,u.first_name || ' ' || u.last_name AS teacher_name,
+        (SELECT COUNT(*) FROM lessons l WHERE l.course_id=c.course_id AND l.archived=0) AS lesson_count
+        FROM courses c JOIN users u ON u.user_id=c.teacher_id
+        WHERE c.status='published' AND u.disabled=0 ORDER BY c.created_at DESC LIMIT 6`,
+      );
+      return json(200, { courses: rows });
+    }
     const user = getUser(req);
     if (!user) throw failure('Please sign in to continue.', 401);
     if (route === '/api/courses' && method === 'GET') {
