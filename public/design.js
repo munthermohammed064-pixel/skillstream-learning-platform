@@ -8,6 +8,33 @@ document.querySelectorAll('[data-enter]').forEach(
     }),
 );
 if (currentUser) $('#landing').hidden = true;
+
+// The welcome scene gets a lightweight depth response while the page moves.
+// It stays isolated from the authenticated workspaces and respects reduced motion.
+const landing = $('#landing');
+const landingHero = landing.querySelector('.landing-hero');
+const heroArt = landing.querySelector('.hero-art');
+const landingCatalog = landing.querySelector('.landing-catalog');
+let landingFrame = 0;
+const landingReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function updateWelcomeDepth() {
+  landingFrame = 0;
+  if (landingReducedMotion.matches || landing.hidden) return;
+  const heroTop = landingHero.getBoundingClientRect().top;
+  const heroProgress = Math.max(-1, Math.min(1, -heroTop / Math.max(landingHero.offsetHeight, 1)));
+  const catalogTop = landingCatalog.getBoundingClientRect().top;
+  const catalogProgress = Math.max(-1, Math.min(1, (window.innerHeight - catalogTop) / Math.max(window.innerHeight, 1)));
+  heroArt.style.setProperty('--depth-y', `${heroProgress * 42}px`);
+  heroArt.style.setProperty('--depth-rotate', `${heroProgress * -4}deg`);
+  landing.style.setProperty('--catalog-depth', `${catalogProgress * -26}px`);
+}
+function requestWelcomeDepth() {
+  if (!landingFrame) landingFrame = requestAnimationFrame(updateWelcomeDepth);
+}
+window.addEventListener('scroll', requestWelcomeDepth, { passive: true });
+window.addEventListener('resize', requestWelcomeDepth);
+landingReducedMotion.addEventListener?.('change', requestWelcomeDepth);
+requestWelcomeDepth();
 fetch('/api/courses')
   .then((response) => response.json())
   .then(({ courses }) => {

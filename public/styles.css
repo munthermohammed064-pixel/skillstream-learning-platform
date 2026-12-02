@@ -1886,6 +1886,20 @@ button:active:not(:disabled) {
   transform: none;
   opacity: 1;
   overflow: visible;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  transform: translate3d(0, var(--depth-y, 0px), 0) rotate(var(--depth-rotate, 0deg));
+  transition: transform 0.16s ease-out;
+}
+.hero-art::before {
+  content: '';
+  position: absolute;
+  inset: 20px 30px 44px 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9fb9d830 0, #dce8f500 66%);
+  filter: blur(12px);
+  transform: translateZ(-100px) scale(1.1);
+  pointer-events: none;
 }
 .art-orbit {
   position: absolute;
@@ -1895,6 +1909,8 @@ button:active:not(:disabled) {
   border-radius: 50%;
   top: 8px;
   left: 24px;
+  transform: translateZ(-28px) rotateX(63deg) rotateZ(-18deg);
+  box-shadow: 0 0 35px #b9cde51c;
 }
 .orbit-two {
   width: 300px;
@@ -1902,6 +1918,7 @@ button:active:not(:disabled) {
   top: 54px;
   left: 69px;
   border-style: dashed;
+  transform: translateZ(-10px) rotateX(63deg) rotateZ(22deg);
 }
 .art-tile {
   position: absolute;
@@ -1912,6 +1929,8 @@ button:active:not(:disabled) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 .hero-art .art-tile > span {
   font:
@@ -1927,6 +1946,8 @@ button:active:not(:disabled) {
   transform: rotate(-13deg);
   background: #e8edf4;
   border: 1px solid #dce3ec;
+  transform: translate3d(0, 0, 24px) rotateY(12deg) rotateZ(-13deg);
+  box-shadow: 18px 28px 42px #7188a21f;
 }
 .tile-back b {
   font: 400 70px/1 var(--font-display);
@@ -1936,12 +1957,22 @@ button:active:not(:disabled) {
 .tile-front {
   top: 96px;
   left: 157px;
-  transform: rotate(9deg);
+  transform: translate3d(0, 0, 82px) rotateY(-10deg) rotateZ(9deg);
   background: #fff;
   border: 1px solid #e4e6e9;
   box-shadow:
     0 24px 55px #27374d0c,
     0 3px 9px #27374d05;
+}
+.tile-front::after,
+.tile-back::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: inherit;
+  border: 1px solid #ffffff80;
+  pointer-events: none;
+  transform: translateZ(2px);
 }
 .tile-front img {
   align-self: center;
@@ -2011,6 +2042,8 @@ button:active:not(:disabled) {
 }
 .landing-catalog {
   padding-top: 64px;
+  transform: translateY(var(--catalog-depth, 0px));
+  transition: transform 0.18s ease-out;
 }
 .landing-catalog > .section-kicker {
   letter-spacing: 0.14em;
@@ -2067,6 +2100,7 @@ button:active:not(:disabled) {
     transform-origin: top center;
     margin-top: 40px;
     margin-bottom: -50px;
+    transform: translate3d(0, var(--depth-y, 0px), 0) scale(0.72) rotate(var(--depth-rotate, 0deg));
   }
   .tile-front {
     left: 40%;
@@ -2099,6 +2133,14 @@ button:active:not(:disabled) {
   }
   .landing-catalog {
     padding-top: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art,
+  .landing-catalog {
+    transform: none;
+    transition: none;
   }
 }
 
