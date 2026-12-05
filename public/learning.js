@@ -178,9 +178,22 @@ function dashboardCourseCard(course, kind) {
   const copy = element('p', '', course.description || 'A focused technical course in the SkillStream library.');
   const footer = element('div', 'portfolio-card-footer');
   const percent = course.progress_percent ?? 0;
+  const enrollmentCount = course.student_count || 0;
+  const courseSummary = currentUser.role === 'teacher'
+    ? `${enrollmentCount} ${enrollmentCount === 1 ? 'learner' : 'learners'}`
+    : currentUser.role === 'admin'
+      ? `${enrollmentCount} ${enrollmentCount === 1 ? 'enrollment' : 'enrollments'}`
+      : `${percent}% complete`;
+  const actionLabel = currentUser.role === 'teacher'
+    ? 'Manage'
+    : currentUser.role === 'admin'
+      ? 'Review'
+      : course.enrolled
+        ? 'Continue'
+        : 'Explore';
   footer.append(
-    element('span', '', currentUser.role === 'teacher' ? `${course.student_count || 0} learners` : `${percent}% complete`),
-    action(currentUser.role === 'teacher' ? 'Manage' : course.enrolled ? 'Continue' : 'Explore', () => openCourse(course), 'text-button'),
+    element('span', '', courseSummary),
+    action(actionLabel, () => openCourse(course), 'text-button'),
   );
   item.append(top, title, copy, footer);
   return item;
