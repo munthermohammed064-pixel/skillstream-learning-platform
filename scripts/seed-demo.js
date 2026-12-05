@@ -96,7 +96,7 @@ try {
     throw error;
   }
   console.log(
-    'Three labelled demo courses, nine written lessons, three assignments, two announcements, and one real video are ready.',
+    `${catalog.length} labelled demo courses, ${catalog.reduce((total, course) => total + course.lessons.length, 0)} written lessons, ${catalog.length} assignments, two announcements, and one real video are ready.`,
   );
   console.log(`Private demo credentials: ${accountFile}`);
   console.log(

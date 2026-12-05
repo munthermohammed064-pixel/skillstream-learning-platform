@@ -6,6 +6,7 @@ const http = require('node:http');
 const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'content/demo-courses.json'), 'utf8'));
 const sourceVideo = path.join(root, 'data/demo-media/javascript-functions.webm');
 if (!fs.existsSync(sourceVideo)) throw new Error('Generate demo media first.');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'skillstream-demo-'));
@@ -26,8 +27,11 @@ const { db, handleRequest } = require('../src/server');
 const server = http.createServer(handleRequest);
 
 async function main() {
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM courses').get().n, 3);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM lessons').get().n, 9);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM courses').get().n, catalog.length);
+  assert.equal(
+    db.prepare('SELECT COUNT(*) AS n FROM lessons').get().n,
+    catalog.reduce((total, course) => total + course.lessons.length, 0),
+  );
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM enrollments').get().n, 0);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM submissions').get().n, 0);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));

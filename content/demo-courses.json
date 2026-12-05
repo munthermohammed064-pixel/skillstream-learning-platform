@@ -70,5 +70,125 @@
       "title": "Design a reliable enrollment endpoint",
       "instructions": "Describe the request, authentication, authorization, validation, database operation, successful response, and error cases for enrollment. Add five meaningful verification cases with expected statuses. Explain how the interface handles a failed request without inventing a successful enrollment.\n\nAssessment / 100: end-to-end flow 40; permission/error handling 30; verification cases 30."
     }
+  },
+  {
+    "key": "python",
+    "title": "Python automation for everyday development",
+    "category": "Programming",
+    "description": "Learn practical Python through file processing, validation, and a small command-line automation project. Includes three focused lessons and a reviewable assignment.",
+    "lessons": [
+      {
+        "title": "Readable functions and data structures",
+        "content": "Python functions keep a program understandable when each function has one clear responsibility. Lists preserve order, dictionaries associate keys with values, and sets provide fast membership checks.\n\n```python\ndef active_names(users):\n    return [user['name'] for user in users if user.get('active')]\n```\n\nValidate required fields before processing them and return useful data instead of printing from every function. Practice by transforming a list of course records into a list of published course titles."
+      },
+      {
+        "title": "Files, paths, and safe error handling",
+        "content": "Use pathlib for paths and a context manager when opening files. Catch only errors you can handle meaningfully.\n\n```python\nfrom pathlib import Path\n\ndef read_notes(path):\n    return Path(path).read_text(encoding='utf-8')\n```\n\nDo not hide every exception with a broad except block. Check inputs, preserve the original file when a conversion fails, and produce a clear message for the caller."
+      },
+      {
+        "title": "Build a command-line report generator",
+        "content": "A useful automation script accepts an input path, validates the data, computes a result, and writes a predictable output. Separate parsing, calculation, and presentation so each part can be tested.\n\nUse argparse for command-line options and return a non-zero exit code when the operation cannot complete. Test an empty file, malformed input, and a valid multi-row file."
+      }
+    ],
+    "assignment": {
+      "title": "Create a course summary generator",
+      "instructions": "Build a Python command-line script that reads course data from JSON and produces a text summary grouped by category. Validate missing titles and invalid lesson counts. Include at least four checks and explain the structure of your solution.\n\nAssessment / 100: correct output 40; validation 25; tests 20; explanation 15."
+    }
+  },
+  {
+    "key": "react",
+    "title": "React interfaces with components and state",
+    "category": "Web Development",
+    "description": "Build maintainable React interfaces using component boundaries, state, derived values, and accessible interaction patterns.",
+    "lessons": [
+      {
+        "title": "Design components around responsibilities",
+        "content": "A component should express one understandable part of the interface. Pass data down with props and keep domain decisions outside purely visual components. Stable keys identify list items across renders; array indexes are unsafe when items can move or be removed.\n\nPractice by splitting a course catalog into Catalog, CourseCard, and CategoryFilter components."
+      },
+      {
+        "title": "State, events, and derived values",
+        "content": "Store the smallest source of truth. Values that can be calculated from props or state usually should not become separate state.\n\n```jsx\nconst visible = courses.filter(course =>\n  category === 'All' || course.category === category\n);\n```\n\nUse event handlers for user actions and functional updates when the next value depends on the previous value."
+      },
+      {
+        "title": "Loading, empty, success, and error states",
+        "content": "A complete interface handles more than the successful response. Show a stable loading state, a meaningful empty state, the successful content, and an error with a safe retry. Preserve the user's selection when a refresh fails.\n\nVerify the interface with keyboard navigation and ensure controls have understandable accessible names."
+      }
+    ],
+    "assignment": {
+      "title": "Build an accessible course explorer",
+      "instructions": "Create a React course explorer with a category filter, saved-course toggle, and explicit loading, empty, success, and error states. Explain your component boundaries and include tests for filtering and saving.\n\nAssessment / 100: behavior 40; component design 25; accessibility 20; tests and explanation 15."
+    }
+  },
+  {
+    "key": "cybersecurity",
+    "title": "Web security essentials for developers",
+    "category": "Cybersecurity",
+    "description": "Understand authentication, authorization, input handling, and practical defenses through realistic web application scenarios.",
+    "lessons": [
+      {
+        "title": "Authentication is not authorization",
+        "content": "Authentication establishes who the requester is. Authorization decides whether that account may perform a specific action. A valid student session must not grant teacher or administrator capabilities.\n\nEnforce permissions on the server for every protected operation. Hiding a button is useful interface behavior, but it is not a security boundary."
+      },
+      {
+        "title": "Validate input and encode output",
+        "content": "Validation checks that input matches the application contract. Parameterized database queries prevent values from becoming SQL syntax. Context-aware output encoding prevents stored text from becoming executable markup.\n\nReject unexpected types, apply reasonable length limits, and return errors that help the user without exposing internal details."
+      },
+      {
+        "title": "Sessions, passwords, and security checks",
+        "content": "Store password hashes produced by a password hashing function, not reversible passwords. Session tokens need a limited lifetime and should be revoked when credentials change.\n\nTest missing sessions, expired sessions, cross-account access, role escalation attempts, and repeated requests. Record both expected and actual outcomes."
+      }
+    ],
+    "assignment": {
+      "title": "Review a course platform threat scenario",
+      "instructions": "Analyze a platform where students submit assignments and teachers grade them. Identify at least six threats, map each to a concrete defense, and write verification cases for cross-account access, role enforcement, input handling, and session revocation.\n\nAssessment / 100: threat analysis 35; defenses 35; verification cases 30."
+    }
+  },
+  {
+    "key": "git-devops",
+    "title": "Git and delivery workflows for small teams",
+    "category": "Cloud & DevOps",
+    "description": "Practice focused commits, reviewable branches, automated checks, and a reliable path from local development to deployment.",
+    "lessons": [
+      {
+        "title": "Commits that explain one change",
+        "content": "A useful commit represents one coherent change and uses an imperative message that explains the outcome. Inspect the diff before committing and keep generated files, credentials, and local databases out of version control.\n\nPractice by separating a feature change from unrelated formatting and documentation updates."
+      },
+      {
+        "title": "Branches, reviews, and conflict resolution",
+        "content": "A short-lived branch keeps work isolated and reviewable. Before merging, update from the target branch, resolve conflicts by understanding both intentions, and rerun relevant checks.\n\nA pull request should describe the change, verification evidence, limitations, and any reviewer setup."
+      },
+      {
+        "title": "Build a small continuous integration pipeline",
+        "content": "Continuous integration should install dependencies reproducibly, run syntax and behavior checks, and fail clearly. Cache only safe reusable files and never print secrets in logs.\n\nFor deployment, separate configuration from source code and include a health check plus a rollback plan."
+      }
+    ],
+    "assignment": {
+      "title": "Design a reviewable delivery workflow",
+      "instructions": "Describe a branch-to-deployment workflow for a small web project. Include commit conventions, pull-request evidence, automated checks, configuration handling, health verification, and rollback. Provide a sample pipeline outline.\n\nAssessment / 100: workflow 35; automated checks 30; deployment safety 25; clarity 10."
+    }
+  },
+  {
+    "key": "data-analytics",
+    "title": "Data analysis with SQL and dashboards",
+    "category": "Data & AI",
+    "description": "Turn raw learning activity into trustworthy metrics using clean definitions, SQL aggregation, and honest dashboard design.",
+    "lessons": [
+      {
+        "title": "Define a metric before calculating it",
+        "content": "A metric needs a precise population, event, time window, and unit. 'Active students' is ambiguous until the qualifying action and period are defined.\n\nWrite the definition beside the query and decide how to treat deleted users, test accounts, duplicated events, and time zones."
+      },
+      {
+        "title": "Aggregate learning activity with SQL",
+        "content": "Use COUNT, SUM, GROUP BY, and conditional expressions to summarize records. Join at the correct grain to avoid multiplying rows.\n\n```sql\nSELECT course_id, COUNT(DISTINCT student_id) AS learners\nFROM enrollments\nGROUP BY course_id;\n```\n\nCompare the result against a small manually verified dataset before using it in a dashboard."
+      },
+      {
+        "title": "Design dashboards that do not mislead",
+        "content": "Choose a chart that matches the question, label units, show the time range, and avoid decorative precision. A dashboard should expose empty or incomplete data rather than silently replacing it.\n\nPair headline metrics with enough context to explain changes and document any filters applied."
+      }
+    ],
+    "assignment": {
+      "title": "Create a learning analytics specification",
+      "instructions": "Define four metrics for a technical learning platform, write SQL or precise pseudocode for each, and sketch a dashboard layout. Include validation queries and explain one way each metric could be misinterpreted.\n\nAssessment / 100: definitions 30; calculations 30; validation 20; dashboard reasoning 20."
+    }
   }
 ]
